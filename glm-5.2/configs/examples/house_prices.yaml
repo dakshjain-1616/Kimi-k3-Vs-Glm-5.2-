@@ -1,0 +1,53 @@
+# House Prices regression example config.
+# Run: mlforge train --config configs/examples/house_prices.yaml
+extends: ../regression.yaml
+
+data:
+  path: datasets/house_prices.csv
+  target: saleprice
+  task: regression
+  test_size: 0.2
+  missing_strategy: auto
+  outlier_strategy: iqr
+  remove_duplicates: true
+
+models:
+  models: [random_forest, lightgbm, gradient_boosting]
+  task: regression
+
+tuning:
+  enabled: true
+  n_trials: 5
+  cv_folds: 3
+  scoring: neg_root_mean_squared_error
+
+evaluation:
+  cv_folds: 3
+  scoring: neg_root_mean_squared_error
+  plots: true
+  report_dir: reports/house_prices
+
+tracking:
+  enabled: false
+
+explainability:
+  enabled: true
+  shap: true
+  permutation: true
+  n_samples: 50
+
+persistence:
+  enabled: true
+  model_dir: models/house_prices
+
+pipeline:
+  validate: true
+  eda: true
+  clean: true
+  engineer: true
+  split: true
+  tune: true
+  evaluate: true
+  explain: true
+  persist: true
+  track: false

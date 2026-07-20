@@ -1,0 +1,66 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+pip-wheel-metadata/
+
+# Virtual environments
+venv/
+env/
+.venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Testing / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+.flake8
+
+# MLflow tracking
+mlruns/
+mlartifacts/
+
+# Generated artifacts
+models/*.joblib
+models/*.json
+experiments/*
+reports/*
+logs/*
+!reports/.gitkeep
+!logs/.gitkeep
+!models/.gitkeep
+!experiments/.gitkeep
+
+# Datasets (downloaded, not tracked)
+datasets/*.csv
+datasets/*.parquet
+datasets/*.json
+!datasets/.gitkeep
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# Environment
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db

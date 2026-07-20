@@ -1,0 +1,17 @@
+# Credit default classification example.
+random_seed: 42
+data:
+  path: datasets/credit_default.csv
+  target_column: default
+  task: classification
+feature_engineering:
+  handle_imbalance: true
+  imbalance_strategy: class_weight
+tuning:
+  enabled: true
+  n_trials: 15
+  scoring: roc_auc
+training:
+  models: [logistic_regression, random_forest, xgboost, lightgbm]
+tracking:
+  experiment_name: credit_default

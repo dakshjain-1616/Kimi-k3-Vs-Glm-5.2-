@@ -1,0 +1,55 @@
+# MLForge — .dockerignore
+# Exclude files not needed in the Docker build context
+
+# Version control
+.git
+.gitignore
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Testing and CI
+tests/
+.pytest_cache/
+.coverage
+htmlcov/
+ci/
+
+# Documentation
+docs/
+*.md
+!README.md
+
+# Examples and notebooks
+examples/
+notebooks/
+scripts/
+
+# Generated artifacts (will be mounted as volumes instead)
+models/
+mlruns/
+reports/
+logs/
+experiments/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Plans
+plans/

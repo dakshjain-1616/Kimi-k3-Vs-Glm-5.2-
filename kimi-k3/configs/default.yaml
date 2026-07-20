@@ -1,0 +1,57 @@
+# Default AutoML configuration — every option shown with its default.
+random_seed: 42
+
+data:
+  path: datasets/titanic.csv        # path to CSV
+  target_column: null               # auto-detect if null
+  task: null                        # classification | regression | null (auto)
+  test_size: 0.15
+  val_size: 0.15
+  stratify: true
+
+feature_engineering:
+  handle_missing: true
+  numeric_impute_strategy: median
+  categorical_impute_strategy: most_frequent
+  clip_outliers: true
+  outlier_iqr_factor: 1.5
+  scale_numeric: true
+  low_cardinality_threshold: 10
+  extract_datetime_features: true
+  drop_id_columns: true
+  feature_selection: false
+  variance_threshold: 0.0
+  handle_imbalance: false
+  imbalance_strategy: class_weight
+  drop_leakage_columns: true
+
+tuning:
+  enabled: true
+  strategy: bayesian                # bayesian (Optuna TPE) | random
+  n_trials: 20
+  timeout: null                     # seconds
+  cv_folds: 5
+  scoring: null                     # default: roc_auc (clf) / r2 (reg)
+
+training:
+  models: [logistic_regression, random_forest, xgboost]   # or [all]
+  cv_folds: 5
+
+evaluation:
+  metrics: []                       # empty -> task defaults
+  generate_plots: true
+
+explainability:
+  enabled: true
+  shap_sample_size: 500
+  permutation_repeats: 10
+
+tracking:
+  enabled: true
+  tracking_uri: sqlite:///experiments/mlflow.db   # SQLite backend (file store deprecated)
+  experiment_name: automl_default
+
+output:
+  models_dir: models
+  reports_dir: reports
+  logs_dir: logs

@@ -1,0 +1,26 @@
+{
+  "model_name": "random_forest",
+  "metrics": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "roc_auc": 1.0,
+    "pr_auc": 1.0
+  },
+  "plots": {
+    "confusion_matrix": "reports/titanic/evaluation/confusion_matrix_random_forest.png",
+    "roc_curve": "reports/titanic/evaluation/roc_curve_random_forest.png",
+    "pr_curve": "reports/titanic/evaluation/pr_curve_random_forest.png"
+  },
+  "confusion_matrix": [
+    [
+      91,
+      0
+    ],
+    [
+      0,
+      64
+    ]
+  ]
+}

@@ -1,0 +1,17 @@
+# Customer churn classification example.
+random_seed: 42
+data:
+  path: datasets/customer_churn.csv
+  target_column: churn
+  task: classification
+feature_engineering:
+  handle_imbalance: true
+  imbalance_strategy: class_weight
+tuning:
+  enabled: true
+  n_trials: 15
+  scoring: roc_auc
+training:
+  models: [logistic_regression, random_forest, xgboost, catboost]
+tracking:
+  experiment_name: customer_churn

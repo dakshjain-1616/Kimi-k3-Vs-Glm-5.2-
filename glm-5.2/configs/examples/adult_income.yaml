@@ -1,0 +1,53 @@
+# Adult Income classification example config.
+# Run: mlforge train --config configs/examples/adult_income.yaml
+extends: ../classification.yaml
+
+data:
+  path: datasets/adult_income.csv
+  target: income
+  task: classification
+  test_size: 0.2
+  missing_strategy: auto
+  outlier_strategy: iqr
+  remove_duplicates: true
+
+models:
+  models: [logistic_regression, random_forest, lightgbm]
+  task: classification
+
+tuning:
+  enabled: true
+  n_trials: 5
+  cv_folds: 3
+  scoring: f1
+
+evaluation:
+  cv_folds: 3
+  scoring: f1
+  plots: true
+  report_dir: reports/adult_income
+
+tracking:
+  enabled: false
+
+explainability:
+  enabled: true
+  shap: true
+  permutation: true
+  n_samples: 50
+
+persistence:
+  enabled: true
+  model_dir: models/adult_income
+
+pipeline:
+  validate: true
+  eda: true
+  clean: true
+  engineer: true
+  split: true
+  tune: true
+  evaluate: true
+  explain: true
+  persist: true
+  track: false

@@ -1,0 +1,47 @@
+# Regression example config — House Prices
+extends: ../regression.yaml
+
+data:
+  path: datasets/house_prices.csv
+  target: price
+  task: regression
+  test_size: 0.2
+
+models:
+  models:
+    - random_forest
+    - gradient_boosting
+    - xgboost
+
+tuning:
+  enabled: true
+  n_trials: 10
+  cv_folds: 5
+
+evaluation:
+  cv_folds: 5
+  plots: true
+  report_dir: reports/house_prices
+
+tracking:
+  enabled: false
+
+explainability:
+  enabled: true
+  report_dir: reports/house_prices
+
+persistence:
+  enabled: true
+  model_dir: models/house_prices
+
+pipeline:
+  validate: true
+  eda: true
+  clean: true
+  engineer: true
+  split: true
+  tune: true
+  evaluate: true
+  explain: true
+  persist: true
+  track: false

@@ -1,0 +1,231 @@
+{
+  "model_name": "random_forest",
+  "task_type": "classification",
+  "metrics": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "roc_auc": 1.0,
+    "pr_auc": 1.0
+  },
+  "feature_info": {
+    "numerical_cols": [
+      "age",
+      "fare"
+    ],
+    "categorical_cols": [
+      "pclass",
+      "sex",
+      "sibsp",
+      "parch",
+      "embarked",
+      "class",
+      "who",
+      "deck",
+      "embark_town"
+    ],
+    "boolean_cols": [
+      "adult_male",
+      "alive",
+      "alone"
+    ],
+    "encoders": {
+      "pclass": "onehot",
+      "sex": "onehot",
+      "sibsp": "onehot",
+      "parch": "onehot",
+      "embarked": "onehot",
+      "class": "onehot",
+      "who": "onehot",
+      "deck": "onehot",
+      "embark_town": "onehot",
+      "adult_male": "onehot",
+      "alive": "onehot",
+      "alone": "onehot"
+    },
+    "scaler": "standard",
+    "selector": "auto",
+    "n_features_in": 14,
+    "n_features_out": 35,
+    "feature_names": [
+      "num__age",
+      "num__fare",
+      "enc_pclass__pclass_1",
+      "enc_pclass__pclass_2",
+      "enc_pclass__pclass_3",
+      "enc_sex__sex_female",
+      "enc_sex__sex_male",
+      "enc_sibsp__sibsp_0.0",
+      "enc_sibsp__sibsp_1.0",
+      "enc_sibsp__sibsp_2.0",
+      "enc_sibsp__sibsp_2.5",
+      "enc_embarked__embarked_C",
+      "enc_embarked__embarked_Q",
+      "enc_embarked__embarked_S",
+      "enc_class__class_First",
+      "enc_class__class_Second",
+      "enc_class__class_Third",
+      "enc_who__who_child",
+      "enc_who__who_man",
+      "enc_who__who_woman",
+      "enc_deck__deck_A",
+      "enc_deck__deck_B",
+      "enc_deck__deck_C",
+      "enc_deck__deck_D",
+      "enc_deck__deck_E",
+      "enc_deck__deck_F",
+      "enc_embark_town__embark_town_Cherbourg",
+      "enc_embark_town__embark_town_Queenstown",
+      "enc_embark_town__embark_town_Southampton",
+      "enc_adult_male__adult_male_0.0",
+      "enc_adult_male__adult_male_1.0",
+      "enc_alive__alive_no",
+      "enc_alive__alive_yes",
+      "enc_alone__alone_0.0",
+      "enc_alone__alone_1.0"
+    ]
+  },
+  "training_stats": {
+    "train_size": 619,
+    "val_size": 0,
+    "test_size": 155,
+    "stratified": true
+  },
+  "config_snapshot": {
+    "seed": 42,
+    "log_level": "INFO",
+    "log_file": null,
+    "data": {
+      "path": "datasets/titanic.csv",
+      "format": "auto",
+      "target": "survived",
+      "task": "classification",
+      "test_size": 0.2,
+      "val_size": 0.0,
+      "random_state": 42,
+      "stratify": true,
+      "missing_strategy": "auto",
+      "outlier_strategy": "iqr",
+      "remove_duplicates": true,
+      "max_missing_ratio": 0.95,
+      "min_unique_ratio": 0.0
+    },
+    "features": {
+      "encoding": "auto",
+      "max_onehot_cardinality": 10,
+      "ordinal_threshold": 30,
+      "scaling": "standard",
+      "feature_selection": "auto",
+      "n_features_to_select": null,
+      "variance_threshold": 0.01,
+      "correlation_threshold": 0.95,
+      "imbalance_strategy": "auto",
+      "sampling_strategy": null
+    },
+    "models": {
+      "models": [
+        "random_forest",
+        "lightgbm"
+      ],
+      "task": "classification",
+      "random_state": 42,
+      "n_jobs": -1
+    },
+    "tuning": {
+      "enabled": true,
+      "n_trials": 5,
+      "timeout": null,
+      "sampler": "tpe",
+      "cv_folds": 3,
+      "scoring": "f1",
+      "direction": "maximize"
+    },
+    "evaluation": {
+      "cv_folds": 3,
+      "scoring": "f1",
+      "plots": true,
+      "report_dir": "reports/titanic"
+    },
+    "tracking": {
+      "enabled": false,
+      "tracking_uri": "file:./mlruns",
+      "experiment_name": "mlforge",
+      "run_name": null,
+      "log_models": true
+    },
+    "explainability": {
+      "enabled": true,
+      "shap": true,
+      "permutation": true,
+      "max_display": 20,
+      "n_samples": 50
+    },
+    "persistence": {
+      "enabled": true,
+      "model_dir": "models/titanic",
+      "save_pipeline": true
+    },
+    "pipeline": {
+      "validate": true,
+      "eda": true,
+      "clean": true,
+      "engineer": true,
+      "split": true,
+      "tune": true,
+      "evaluate": true,
+      "explain": true,
+      "persist": true,
+      "track": false
+    }
+  },
+  "timestamp": "2026-07-20T13:12:03.899698+00:00",
+  "version": "1.0",
+  "model_id": "random_forest_20260720_131203",
+  "params": {
+    "n_estimators": 150,
+    "max_depth": 20,
+    "min_samples_split": 15,
+    "min_samples_leaf": 6,
+    "max_features": "sqrt"
+  },
+  "target": "survived",
+  "feature_names": [
+    "num__age",
+    "num__fare",
+    "enc_pclass__pclass_1",
+    "enc_pclass__pclass_2",
+    "enc_pclass__pclass_3",
+    "enc_sex__sex_female",
+    "enc_sex__sex_male",
+    "enc_sibsp__sibsp_0.0",
+    "enc_sibsp__sibsp_1.0",
+    "enc_sibsp__sibsp_2.0",
+    "enc_sibsp__sibsp_2.5",
+    "enc_embarked__embarked_C",
+    "enc_embarked__embarked_Q",
+    "enc_embarked__embarked_S",
+    "enc_class__class_First",
+    "enc_class__class_Second",
+    "enc_class__class_Third",
+    "enc_who__who_child",
+    "enc_who__who_man",
+    "enc_who__who_woman",
+    "enc_deck__deck_A",
+    "enc_deck__deck_B",
+    "enc_deck__deck_C",
+    "enc_deck__deck_D",
+    "enc_deck__deck_E",
+    "enc_deck__deck_F",
+    "enc_embark_town__embark_town_Cherbourg",
+    "enc_embark_town__embark_town_Queenstown",
+    "enc_embark_town__embark_town_Southampton",
+    "enc_adult_male__adult_male_0.0",
+    "enc_adult_male__adult_male_1.0",
+    "enc_alive__alive_no",
+    "enc_alive__alive_yes",
+    "enc_alone__alone_0.0",
+    "enc_alone__alone_1.0"
+  ],
+  "extra": {}
+}

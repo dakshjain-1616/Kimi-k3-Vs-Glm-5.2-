@@ -1,0 +1,23 @@
+{
+  "accuracy": 0.8305084745762712,
+  "precision": 0.9142857142857143,
+  "recall": 0.6530612244897959,
+  "f1": 0.7619047619047619,
+  "roc_auc": 0.9161490683229813,
+  "pr_auc": 0.8996487517217837,
+  "confusion_matrix": [
+    [
+      66,
+      3
+    ],
+    [
+      17,
+      32
+    ]
+  ],
+  "plot_artifacts": [
+    "reports/figures/best_confusion_matrix.png",
+    "reports/figures/best_roc_curve.png",
+    "reports/figures/best_pr_curve.png"
+  ]
+}

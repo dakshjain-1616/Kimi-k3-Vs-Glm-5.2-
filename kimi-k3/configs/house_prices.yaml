@@ -1,0 +1,45 @@
+# Regression example (California housing as a House-Prices-style stand-in).
+random_seed: 42
+
+data:
+  path: datasets/house_prices.csv
+  target_column: price
+  task: regression
+  test_size: 0.15
+  val_size: 0.15
+  stratify: false
+
+feature_engineering:
+  handle_missing: true
+  clip_outliers: true
+  scale_numeric: true
+  drop_id_columns: true
+
+tuning:
+  enabled: true
+  strategy: bayesian
+  n_trials: 15
+  cv_folds: 5
+  scoring: r2
+
+training:
+  models: [linear_regression, random_forest, xgboost, lightgbm]
+  cv_folds: 5
+
+evaluation:
+  metrics: []
+  generate_plots: true
+
+explainability:
+  enabled: true
+  shap_sample_size: 300
+
+tracking:
+  enabled: true
+  tracking_uri: sqlite:///experiments/mlflow.db
+  experiment_name: house_prices
+
+output:
+  models_dir: models
+  reports_dir: reports
+  logs_dir: logs

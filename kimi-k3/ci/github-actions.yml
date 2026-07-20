@@ -1,0 +1,49 @@
+# GitHub Actions CI — copy to .github/workflows/ci.yml in your repo.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install package
+        run: pip install -e ".[dev]"
+
+      - name: Lint (compile check)
+        run: python -m compileall -q src/
+
+      - name: Run test suite
+        run: pytest tests/ -q --tb=short
+
+      - name: Smoke pipeline (Titanic, reduced tuning budget)
+        run: |
+          python - <<'EOF'
+          import pandas as pd
+          import seaborn as sns
+          import os
+          os.makedirs("datasets", exist_ok=True)
+          if not os.path.exists("datasets/titanic.csv"):
+              sns.load_dataset("titanic").to_csv("datasets/titanic.csv", index=False)
+          from automl.core.config import AutoMLConfig
+          cfg = AutoMLConfig.from_yaml("configs/titanic.yaml")
+          cfg.tuning.n_trials = 2
+          cfg.training.models = ["logistic_regression", "random_forest"]
+          cfg.to_yaml("/tmp/ci_titanic.yaml")
+          EOF
+          automl train --config /tmp/ci_titanic.yaml
+          test -f models/best_model.joblib

@@ -1,0 +1,25 @@
+# Classification preset — extends default.yaml.
+extends: default.yaml
+
+data:
+  task: classification
+  stratify: true
+
+features:
+  scaling: standard
+  imbalance_strategy: auto
+
+models:
+  models: [logistic_regression, random_forest, lightgbm]
+  task: classification
+
+tuning:
+  scoring: f1
+  direction: maximize
+
+evaluation:
+  scoring: f1
+
+explainability:
+  shap: true
+  permutation: true

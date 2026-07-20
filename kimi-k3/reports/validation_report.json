@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "n_errors": 0,
+  "n_warnings": 2,
+  "findings": [
+    {
+      "severity": "warning",
+      "check": "duplicate_rows",
+      "message": "107 duplicate rows (12.0%)"
+    },
+    {
+      "severity": "warning",
+      "check": "high_missingness",
+      "message": "Column 'deck' is 77% missing"
+    },
+    {
+      "severity": "info",
+      "check": "summary",
+      "message": "891 rows, 14 features, task=classification"
+    }
+  ]
+}

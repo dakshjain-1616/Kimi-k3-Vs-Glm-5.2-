@@ -1,0 +1,14 @@
+# Adult Income classification example.
+random_seed: 42
+data:
+  path: datasets/adult_income.csv
+  target_column: income
+  task: classification
+tuning:
+  enabled: true
+  n_trials: 15
+  scoring: roc_auc
+training:
+  models: [logistic_regression, random_forest, lightgbm]
+tracking:
+  experiment_name: adult_income

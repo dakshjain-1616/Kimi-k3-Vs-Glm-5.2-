@@ -1,0 +1,46 @@
+# Titanic survival classification example.
+random_seed: 42
+
+data:
+  path: datasets/titanic.csv
+  target_column: survived
+  task: classification
+  test_size: 0.15
+  val_size: 0.15
+  stratify: true
+
+feature_engineering:
+  handle_missing: true
+  clip_outliers: true
+  scale_numeric: true
+  drop_id_columns: true
+  handle_imbalance: false
+
+tuning:
+  enabled: true
+  strategy: bayesian
+  n_trials: 15
+  cv_folds: 5
+  scoring: roc_auc
+
+training:
+  models: [logistic_regression, random_forest, xgboost, lightgbm]
+  cv_folds: 5
+
+evaluation:
+  metrics: []
+  generate_plots: true
+
+explainability:
+  enabled: true
+  shap_sample_size: 300
+
+tracking:
+  enabled: true
+  tracking_uri: sqlite:///experiments/mlflow.db
+  experiment_name: titanic
+
+output:
+  models_dir: models
+  reports_dir: reports
+  logs_dir: logs

@@ -1,0 +1,201 @@
+{
+  "task_type": "classification",
+  "target": "survived",
+  "n_samples": 891,
+  "n_features": 14,
+  "detection": {
+    "numerical": [
+      "age",
+      "fare"
+    ],
+    "categorical": [
+      "pclass",
+      "sex",
+      "sibsp",
+      "parch",
+      "embarked",
+      "class",
+      "who",
+      "deck",
+      "embark_town"
+    ],
+    "boolean": [
+      "adult_male",
+      "alive",
+      "alone",
+      "survived"
+    ],
+    "datetime": [],
+    "target": "survived",
+    "task": "classification"
+  },
+  "validation": {
+    "passed": true,
+    "n_errors": 0,
+    "n_warnings": 1,
+    "summary": "Validation: PASSED (0 errors, 1 warnings)\n  [WARNING] duplicate_rows: 107 duplicate rows found"
+  },
+  "cleaning": {
+    "missing_imputed": {
+      "age": 177,
+      "embarked": 2,
+      "deck": 688,
+      "embark_town": 2
+    },
+    "outliers_handled": {
+      "age": 66,
+      "sibsp": 46,
+      "parch": 213,
+      "fare": 116
+    },
+    "duplicates_removed": 117,
+    "rows_before": 891,
+    "rows_after": 774
+  },
+  "split": {
+    "train_size": 619,
+    "val_size": 0,
+    "test_size": 155,
+    "stratified": true
+  },
+  "feature_info": {
+    "numerical_cols": [
+      "age",
+      "fare"
+    ],
+    "categorical_cols": [
+      "pclass",
+      "sex",
+      "sibsp",
+      "parch",
+      "embarked",
+      "class",
+      "who",
+      "deck",
+      "embark_town"
+    ],
+    "boolean_cols": [
+      "adult_male",
+      "alive",
+      "alone"
+    ],
+    "encoders": {
+      "pclass": "onehot",
+      "sex": "onehot",
+      "sibsp": "onehot",
+      "parch": "onehot",
+      "embarked": "onehot",
+      "class": "onehot",
+      "who": "onehot",
+      "deck": "onehot",
+      "embark_town": "onehot",
+      "adult_male": "onehot",
+      "alive": "onehot",
+      "alone": "onehot"
+    },
+    "scaler": "standard",
+    "selector": "auto",
+    "n_features_in": 14,
+    "n_features_out": 35,
+    "feature_names": [
+      "num__age",
+      "num__fare",
+      "enc_pclass__pclass_1",
+      "enc_pclass__pclass_2",
+      "enc_pclass__pclass_3",
+      "enc_sex__sex_female",
+      "enc_sex__sex_male",
+      "enc_sibsp__sibsp_0.0",
+      "enc_sibsp__sibsp_1.0",
+      "enc_sibsp__sibsp_2.0",
+      "enc_sibsp__sibsp_2.5",
+      "enc_embarked__embarked_C",
+      "enc_embarked__embarked_Q",
+      "enc_embarked__embarked_S",
+      "enc_class__class_First",
+      "enc_class__class_Second",
+      "enc_class__class_Third",
+      "enc_who__who_child",
+      "enc_who__who_man",
+      "enc_who__who_woman",
+      "enc_deck__deck_A",
+      "enc_deck__deck_B",
+      "enc_deck__deck_C",
+      "enc_deck__deck_D",
+      "enc_deck__deck_E",
+      "enc_deck__deck_F",
+      "enc_embark_town__embark_town_Cherbourg",
+      "enc_embark_town__embark_town_Queenstown",
+      "enc_embark_town__embark_town_Southampton",
+      "enc_adult_male__adult_male_0.0",
+      "enc_adult_male__adult_male_1.0",
+      "enc_alive__alive_no",
+      "enc_alive__alive_yes",
+      "enc_alone__alone_0.0",
+      "enc_alone__alone_1.0"
+    ]
+  },
+  "model_results": [
+    {
+      "model_name": "random_forest",
+      "best_params": {
+        "n_estimators": 150,
+        "max_depth": 20,
+        "min_samples_split": 15,
+        "min_samples_leaf": 6,
+        "max_features": "sqrt"
+      },
+      "cv_score": 1.0,
+      "test_metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      },
+      "model_id": "random_forest_20260720_131203",
+      "plots": {
+        "confusion_matrix": "reports/titanic/evaluation/confusion_matrix_random_forest.png",
+        "roc_curve": "reports/titanic/evaluation/roc_curve_random_forest.png",
+        "pr_curve": "reports/titanic/evaluation/pr_curve_random_forest.png"
+      }
+    },
+    {
+      "model_name": "lightgbm",
+      "best_params": {
+        "n_estimators": 150,
+        "max_depth": 15,
+        "learning_rate": 0.06504856968981275,
+        "num_leaves": 159,
+        "subsample": 0.6624074561769746,
+        "colsample_bytree": 0.662397808134481,
+        "reg_alpha": 3.3323645788192616e-08,
+        "reg_lambda": 0.6245760287469893
+      },
+      "cv_score": 1.0,
+      "test_metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      },
+      "model_id": "lightgbm_20260720_131345",
+      "plots": {
+        "confusion_matrix": "reports/titanic/evaluation/confusion_matrix_lightgbm.png",
+        "roc_curve": "reports/titanic/evaluation/roc_curve_lightgbm.png",
+        "pr_curve": "reports/titanic/evaluation/pr_curve_lightgbm.png"
+      }
+    }
+  ],
+  "best_model": "random_forest",
+  "best_score": 1.0,
+  "artifacts": {
+    "eda_report": "reports/titanic/eda/eda_report.md",
+    "model_random_forest": "random_forest_20260720_131203",
+    "model_lightgbm": "lightgbm_20260720_131345"
+  },
+  "elapsed_seconds": 118.63983041595202
+}

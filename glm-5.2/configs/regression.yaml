@@ -1,0 +1,25 @@
+# Regression preset — extends default.yaml.
+extends: default.yaml
+
+data:
+  task: regression
+  stratify: false
+
+features:
+  scaling: standard
+  imbalance_strategy: none
+
+models:
+  models: [random_forest, lightgbm, gradient_boosting]
+  task: regression
+
+tuning:
+  scoring: neg_root_mean_squared_error
+  direction: maximize
+
+evaluation:
+  scoring: neg_root_mean_squared_error
+
+explainability:
+  shap: true
+  permutation: true
