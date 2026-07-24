@@ -1,0 +1,10 @@
+alive_target_crosstab
+survived    0    1
+alive             
+no        549    0
+yes         0  342
+
+--- stderr ---
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+AttributeError: 'ValidationReport' object has no attribute 'to_dict'

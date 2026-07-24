@@ -1,0 +1,45 @@
+# MLForge experiment config — California Housing regression
+experiment_name: california_housing
+seed: 42
+
+dataset:
+  name: california_housing
+  source: "builtin:california_housing"
+  target: MedHouseVal
+  task_type: regression
+
+split:
+  test_size: 0.2
+  val_size: 0.1
+  stratify: false
+
+features:
+  numeric_imputation: median
+  categorical_imputation: most_frequent
+  scaling: standard
+  outlier_clipping: true
+  outlier_iqr_multiplier: 3.0
+  max_onehot_cardinality: 12
+  high_cardinality_encoding: frequency
+  datetime_expansion: true
+  feature_selection: false
+
+hpo:
+  enabled: true
+  n_trials: 10
+  cv_folds: 3
+  scoring: r2
+
+models:
+  include: [ridge, random_forest, extra_trees, gradient_boosting, xgboost, lightgbm, catboost]
+  exclude: [svm]   # SVR is slow on 20k rows / CPU
+
+tracking:
+  enabled: true
+  tracking_uri: experiments/mlruns
+  experiment_name: mlforge-california-housing
+
+output:
+  models_dir: models
+  reports_dir: reports
+  logs_dir: logs

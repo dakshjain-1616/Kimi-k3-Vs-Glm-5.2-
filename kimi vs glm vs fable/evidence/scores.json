@@ -1,0 +1,9 @@
+{
+  "rubric_total": 100,
+  "models": {
+    "Kimi K3": {"score": 68, "native_tests": "45/45"},
+    "GLM 5.2": {"score": 54, "native_tests": "83/83"},
+    "Fable 5": {"score": 61, "native_tests": "37/37"}
+  },
+  "note": "Artifact-level scores; n=1 per generated repository. See REPORT.md."
+}

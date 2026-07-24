@@ -1,0 +1,50 @@
+# MLForge experiment config — Titanic binary classification
+experiment_name: titanic
+seed: 42
+
+dataset:
+  name: titanic
+  source: "builtin:titanic"
+  target: survived
+  task_type: classification
+  drop_columns: []
+
+split:
+  test_size: 0.2
+  val_size: 0.1
+  stratify: true
+
+features:
+  numeric_imputation: median
+  categorical_imputation: most_frequent
+  scaling: standard
+  outlier_clipping: true
+  outlier_iqr_multiplier: 3.0
+  max_onehot_cardinality: 12
+  high_cardinality_encoding: frequency
+  datetime_expansion: true
+  feature_selection: false
+
+imbalance:
+  class_weights: true
+  smote: false
+
+hpo:
+  enabled: true
+  n_trials: 10
+  cv_folds: 3
+  scoring: roc_auc
+
+models:
+  include: []   # empty = all classification models in the registry
+  exclude: []
+
+tracking:
+  enabled: true
+  tracking_uri: experiments/mlruns
+  experiment_name: mlforge-titanic
+
+output:
+  models_dir: models
+  reports_dir: reports
+  logs_dir: logs

@@ -1,0 +1,49 @@
+# MLForge default config template — copy and adapt for your dataset.
+experiment_name: my_experiment
+seed: 42
+
+dataset:
+  name: my_dataset
+  source: "datasets/my_data.csv"   # CSV/parquet path or builtin:titanic / builtin:california_housing
+  target: target                   # target column; omit to let the profiler guess (with warning)
+  task_type: auto                  # auto | classification | regression
+
+split:
+  test_size: 0.2
+  val_size: 0.1
+  stratify: true
+
+features:
+  numeric_imputation: median       # median | mean | constant
+  categorical_imputation: most_frequent
+  scaling: standard                # standard | minmax | robust | none
+  outlier_clipping: true
+  outlier_iqr_multiplier: 3.0
+  max_onehot_cardinality: 12
+  high_cardinality_encoding: frequency  # frequency | ordinal
+  datetime_expansion: true
+  feature_selection: false
+
+imbalance:
+  class_weights: true
+  smote: false
+
+hpo:
+  enabled: true
+  n_trials: 10
+  cv_folds: 3
+  # scoring: roc_auc  # optional; sensible default chosen per task
+
+models:
+  include: []   # empty = all registry models for the detected task type
+  exclude: []
+
+tracking:
+  enabled: true
+  tracking_uri: experiments/mlruns
+  experiment_name: mlforge
+
+output:
+  models_dir: models
+  reports_dir: reports
+  logs_dir: logs

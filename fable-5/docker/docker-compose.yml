@@ -1,0 +1,22 @@
+# MLForge serving stack.
+# Usage (from repository root):
+#   docker compose -f docker/docker-compose.yml up --build
+# Configure the bundle via .env (see docker/.env.example).
+services:
+  mlforge-api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: mlforge:latest
+    ports:
+      - "${MLFORGE_PORT:-8000}:8000"
+    environment:
+      MLFORGE_BUNDLE: ${MLFORGE_BUNDLE:-/app/models/titanic/latest-run}
+    volumes:
+      - ../models:/app/models:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

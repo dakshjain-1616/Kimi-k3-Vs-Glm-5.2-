@@ -1,0 +1,92 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0
+rootdir: /home/azureuser/AutoML_Comparison/glm-5.2
+configfile: pyproject.toml
+plugins: anyio-4.14.2
+collected 83 items
+
+tests/integration/test_cli.py ....                                       [  4%]
+tests/integration/test_pipeline.py ....                                  [  9%]
+tests/integration/test_serving.py .....                                  [ 15%]
+tests/pipeline/test_permutation_importance.py ...                        [ 19%]
+tests/unit/test_config.py ......                                         [ 26%]
+tests/unit/test_data.py ..........                                       [ 38%]
+tests/unit/test_evaluation.py .......                                    [ 46%]
+tests/unit/test_explainability.py ....                                   [ 51%]
+tests/unit/test_features.py .......                                      [ 60%]
+tests/unit/test_models.py ........................                       [ 89%]
+tests/unit/test_persistence.py ......                                    [ 96%]
+tests/unit/test_tracking.py ...                                          [100%]
+
+=============================== warnings summary ===============================
+venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /home/azureuser/AutoML_Comparison/glm-5.2/venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/integration/test_cli.py::TestCLI::test_train_command
+  /home/azureuser/AutoML_Comparison/glm-5.2/src/mlforge/data/cleaner.py:160: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise an error in a future version of pandas. Value '2.5' has dtype incompatible with int64, please explicitly cast to a compatible dtype first.
+    series.clip(lower=lower, upper=upper, inplace=True)
+
+tests/integration/test_pipeline.py::TestPipelineMultiModel::test_multiple_models
+tests/integration/test_pipeline.py::TestPipelineMultiModel::test_multiple_models
+tests/integration/test_pipeline.py::TestPipelineMultiModel::test_multiple_models
+tests/integration/test_pipeline.py::TestPipelineMultiModel::test_multiple_models
+tests/unit/test_models.py::TestClassificationModels::test_fit_predict[logistic_regression]
+tests/unit/test_models.py::TestClassificationModels::test_predict_proba[logistic_regression]
+  /home/azureuser/AutoML_Comparison/glm-5.2/venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1457: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+    warnings.warn(msg, category=FutureWarning)
+
+tests/integration/test_serving.py::TestServing::test_health
+  /home/azureuser/AutoML_Comparison/glm-5.2/src/mlforge/serving/app.py:61: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+tests/integration/test_serving.py::TestServing::test_health
+  /home/azureuser/AutoML_Comparison/glm-5.2/venv/lib/python3.12/site-packages/fastapi/applications.py:4675: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)  # ty: ignore[deprecated]
+
+tests/pipeline/test_permutation_importance.py::TestPermutationImportance::test_permutation_importance_via_pipeline
+  /home/azureuser/AutoML_Comparison/glm-5.2/venv/lib/python3.12/site-packages/shap/plots/colors/_colors.py:47: PendingDeprecationWarning: The set_bad function will be deprecated in a future version. Use cmap.with_extremes(bad=...) or Colormap(bad=...) instead.
+    red_blue.set_bad(gray_rgb.tolist(), 1.0)
+
+tests/pipeline/test_permutation_importance.py::TestPermutationImportance::test_permutation_importance_via_pipeline
+  /home/azureuser/AutoML_Comparison/glm-5.2/venv/lib/python3.12/site-packages/shap/plots/colors/_colors.py:48: PendingDeprecationWarning: The set_over function will be deprecated in a future version. Use cmap.with_extremes(over=...) or Colormap(over=...) instead.
+    red_blue.set_over(gray_rgb.tolist(), 1.0)
+
+tests/pipeline/test_permutation_importance.py::TestPermutationImportance::test_permutation_importance_via_pipeline
+  /home/azureuser/AutoML_Comparison/glm-5.2/venv/lib/python3.12/site-packages/shap/plots/colors/_colors.py:49: PendingDeprecationWarning: The set_under function will be deprecated in a future version. Use cmap.with_extremes(under=...) or Colormap(under=...) instead.
+    red_blue.set_under(gray_rgb.tolist(), 1.0)  # "under" is incorrectly used instead of "bad" in the scatter plot
+
+tests/pipeline/test_permutation_importance.py::TestPermutationImportance::test_permutation_importance_via_pipeline
+  /home/azureuser/AutoML_Comparison/glm-5.2/src/mlforge/explainability/shap_explainer.py:154: FutureWarning: The NumPy global RNG was seeded by calling `np.random.seed`. In a future version this function will no longer use the global RNG. Pass `rng` explicitly to opt-in to the new behaviour and silence this warning.
+    shap.summary_plot(sv, X_arr, feature_names=feature_names, show=False, max_display=self.max_display)
+
+tests/pipeline/test_permutation_importance.py::TestPermutationImportance::test_permutation_importance_via_pipeline
+tests/pipeline/test_permutation_importance.py::TestPermutationImportance::test_permutation_importance_via_pipeline
+  /home/azureuser/AutoML_Comparison/glm-5.2/venv/lib/python3.12/site-packages/shap/plots/_beeswarm.py:723: FutureWarning: The NumPy global RNG was seeded by calling `np.random.seed`. In a future version this function will no longer use the global RNG. Pass `rng` explicitly to opt-in to the new behaviour and silence this warning.
+    summary_legacy(
+
+tests/pipeline/test_permutation_importance.py::TestPermutationImportance::test_permutation_importance_via_pipeline
+tests/pipeline/test_permutation_importance.py::TestPermutationImportance::test_permutation_importance_via_pipeline
+  /home/azureuser/AutoML_Comparison/glm-5.2/venv/lib/python3.12/site-packages/shap/plots/_beeswarm.py:743: FutureWarning: The NumPy global RNG was seeded by calling `np.random.seed`. In a future version this function will no longer use the global RNG. Pass `rng` explicitly to opt-in to the new behaviour and silence this warning.
+    summary_legacy(
+
+tests/pipeline/test_permutation_importance.py::TestPermutationImportance::test_permutation_importance_via_pipeline
+  /home/azureuser/AutoML_Comparison/glm-5.2/src/mlforge/explainability/shap_explainer.py:166: FutureWarning: The NumPy global RNG was seeded by calling `np.random.seed`. In a future version this function will no longer use the global RNG. Pass `rng` explicitly to opt-in to the new behaviour and silence this warning.
+    shap.summary_plot(sv, X_arr, feature_names=feature_names, plot_type="bar", show=False, max_display=self.max_display)
+
+tests/unit/test_models.py::TestClassificationModels::test_fit_predict[svm]
+  /home/azureuser/AutoML_Comparison/glm-5.2/venv/lib/python3.12/site-packages/sklearn/svm/_base.py:239: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 83 passed, 20 warnings in 44.20s =======================

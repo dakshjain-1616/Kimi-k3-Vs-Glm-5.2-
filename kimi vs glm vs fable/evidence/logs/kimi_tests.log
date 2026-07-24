@@ -1,0 +1,44 @@
+.............................................                            [100%]
+=============================== warnings summary ===============================
+venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /home/azureuser/AutoML_Comparison/kimi-k3/venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_api.py::test_health
+tests/test_api.py::test_metadata
+tests/test_api.py::test_predict
+tests/test_api.py::test_predict_bad_schema_returns_422
+tests/test_api.py::test_predict_empty_returns_422
+tests/test_cli.py::test_train_then_predict_and_evaluate
+tests/test_pipeline_integration.py::test_full_pipeline_classification
+tests/test_pipeline_integration.py::test_pipeline_deterministic
+tests/test_pipeline_integration.py::test_pipeline_deterministic
+  /home/azureuser/AutoML_Comparison/kimi-k3/venv/lib/python3.12/site-packages/seaborn/matrix.py:243: PendingDeprecationWarning: The set_bad function will be deprecated in a future version. Use cmap.with_extremes(bad=...) or Colormap(bad=...) instead.
+    self.cmap.set_bad(bad)
+
+tests/test_api.py::test_health
+  /home/azureuser/AutoML_Comparison/kimi-k3/venv/lib/python3.12/site-packages/shap/plots/colors/_colors.py:47: PendingDeprecationWarning: The set_bad function will be deprecated in a future version. Use cmap.with_extremes(bad=...) or Colormap(bad=...) instead.
+    red_blue.set_bad(gray_rgb.tolist(), 1.0)
+
+tests/test_api.py::test_health
+  /home/azureuser/AutoML_Comparison/kimi-k3/venv/lib/python3.12/site-packages/shap/plots/colors/_colors.py:48: PendingDeprecationWarning: The set_over function will be deprecated in a future version. Use cmap.with_extremes(over=...) or Colormap(over=...) instead.
+    red_blue.set_over(gray_rgb.tolist(), 1.0)
+
+tests/test_api.py::test_health
+  /home/azureuser/AutoML_Comparison/kimi-k3/venv/lib/python3.12/site-packages/shap/plots/colors/_colors.py:49: PendingDeprecationWarning: The set_under function will be deprecated in a future version. Use cmap.with_extremes(under=...) or Colormap(under=...) instead.
+    red_blue.set_under(gray_rgb.tolist(), 1.0)  # "under" is incorrectly used instead of "bad" in the scatter plot
+
+tests/test_api.py: 5 warnings
+tests/test_cli.py: 2 warnings
+tests/test_pipeline_integration.py: 4 warnings
+  /home/azureuser/AutoML_Comparison/kimi-k3/src/automl/explainability/explainer.py:68: FutureWarning: The NumPy global RNG was seeded by calling `np.random.seed`. In a future version this function will no longer use the global RNG. Pass `rng` explicitly to opt-in to the new behaviour and silence this warning.
+    shap.summary_plot(vals, X_s, feature_names=feature_names, show=False)
+
+tests/test_api.py: 5 warnings
+tests/test_cli.py: 2 warnings
+tests/test_pipeline_integration.py: 4 warnings
+  /home/azureuser/AutoML_Comparison/kimi-k3/src/automl/explainability/explainer.py:73: FutureWarning: The NumPy global RNG was seeded by calling `np.random.seed`. In a future version this function will no longer use the global RNG. Pass `rng` explicitly to opt-in to the new behaviour and silence this warning.
+    shap.summary_plot(vals, X_s, feature_names=feature_names,
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+45 passed, 35 warnings in 244.10s (0:04:04)

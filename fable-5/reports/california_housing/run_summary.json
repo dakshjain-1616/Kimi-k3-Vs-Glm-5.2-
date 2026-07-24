@@ -1,0 +1,65 @@
+{
+  "experiment": "california_housing",
+  "task_type": "regression",
+  "best_model": "catboost",
+  "scoring": "r2",
+  "leaderboard": [
+    {
+      "model": "catboost",
+      "cv_r2": 0.837508,
+      "n_trials": 10,
+      "tuning_seconds": 18.94,
+      "best_params": "{'iterations': 200, 'learning_rate': 0.2536999076681772, 'depth': 7, 'l2_leaf_reg': 3.968793330444372}"
+    },
+    {
+      "model": "lightgbm",
+      "cv_r2": 0.832678,
+      "n_trials": 10,
+      "tuning_seconds": 12.17,
+      "best_params": "{'n_estimators': 100, 'learning_rate': 0.22038218939289875, 'num_leaves': 44, 'max_depth': 8, 'subsample': 0.7246844304357644, 'colsample_bytree': 0.7600340105889054, 'reg_lambda': 0.1537592023548176}"
+    },
+    {
+      "model": "xgboost",
+      "cv_r2": 0.832214,
+      "n_trials": 10,
+      "tuning_seconds": 20.88,
+      "best_params": "{'n_estimators': 400, 'learning_rate': 0.01875220945578641, 'max_depth': 8, 'subsample': 0.9100531293444458, 'colsample_bytree': 0.9697494707820946, 'reg_lambda': 3.7958531426706403}"
+    },
+    {
+      "model": "gradient_boosting",
+      "cv_r2": 0.820881,
+      "n_trials": 10,
+      "tuning_seconds": 81.78,
+      "best_params": "{'n_estimators': 150, 'learning_rate': 0.2536999076681772, 'max_depth': 5, 'subsample': 0.8394633936788146}"
+    },
+    {
+      "model": "random_forest",
+      "cv_r2": 0.788484,
+      "n_trials": 10,
+      "tuning_seconds": 72.01,
+      "best_params": "{'n_estimators': 200, 'max_depth': 16, 'min_samples_split': 15, 'min_samples_leaf': 6, 'max_features': 'sqrt'}"
+    },
+    {
+      "model": "extra_trees",
+      "cv_r2": 0.756754,
+      "n_trials": 10,
+      "tuning_seconds": 27.73,
+      "best_params": "{'n_estimators': 200, 'max_depth': 16, 'min_samples_split': 15, 'min_samples_leaf': 6}"
+    },
+    {
+      "model": "ridge",
+      "cv_r2": 0.673113,
+      "n_trials": 10,
+      "tuning_seconds": 0.84,
+      "best_params": "{'alpha': 1.0129197956845732}"
+    }
+  ],
+  "test_metrics": {
+    "mae": 0.30056052929435856,
+    "rmse": 0.4511918475091843,
+    "r2": 0.8446484367559585
+  },
+  "bundle_dir": "models/california_housing/4679da5f70e74bb5bb38043c977bcc3c",
+  "mlflow_run_id": "4679da5f70e74bb5bb38043c977bcc3c",
+  "reports_dir": "reports/california_housing"
+}

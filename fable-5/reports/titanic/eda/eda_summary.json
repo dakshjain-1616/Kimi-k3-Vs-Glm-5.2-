@@ -1,0 +1,87 @@
+{
+  "shape": [
+    891,
+    14
+  ],
+  "dtypes": {
+    "survived": "int64",
+    "pclass": "int64",
+    "sex": "object",
+    "age": "float64",
+    "sibsp": "int64",
+    "parch": "int64",
+    "fare": "float64",
+    "embarked": "object",
+    "class": "object",
+    "who": "object",
+    "adult_male": "bool",
+    "deck": "object",
+    "embark_town": "object",
+    "alone": "bool"
+  },
+  "missing_by_column": {
+    "age": 0.1987,
+    "embarked": 0.0022,
+    "deck": 0.7722,
+    "embark_town": 0.0022
+  },
+  "numeric_describe": {
+    "pclass": {
+      "count": 891.0,
+      "mean": 2.3086419753,
+      "std": 0.836071241,
+      "min": 1.0,
+      "25%": 2.0,
+      "50%": 3.0,
+      "75%": 3.0,
+      "max": 3.0
+    },
+    "age": {
+      "count": 714.0,
+      "mean": 29.6991176471,
+      "std": 14.5264973323,
+      "min": 0.42,
+      "25%": 20.125,
+      "50%": 28.0,
+      "75%": 38.0,
+      "max": 80.0
+    },
+    "sibsp": {
+      "count": 891.0,
+      "mean": 0.5230078563,
+      "std": 1.1027434323,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 1.0,
+      "max": 8.0
+    },
+    "parch": {
+      "count": 891.0,
+      "mean": 0.3815937149,
+      "std": 0.8060572211,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "max": 6.0
+    },
+    "fare": {
+      "count": 891.0,
+      "mean": 32.2042079686,
+      "std": 49.6934285972,
+      "min": 0.0,
+      "25%": 7.9104,
+      "50%": 14.4542,
+      "75%": 31.0,
+      "max": 512.3292
+    }
+  },
+  "class_distribution": {
+    "0": 549,
+    "1": 342
+  },
+  "imbalance_ratio": 1.605,
+  "task_type": "classification",
+  "target": "survived"
+}

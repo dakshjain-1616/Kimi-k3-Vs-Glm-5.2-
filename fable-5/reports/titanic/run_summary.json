@@ -1,0 +1,75 @@
+{
+  "experiment": "titanic",
+  "task_type": "classification",
+  "best_model": "xgboost",
+  "scoring": "roc_auc",
+  "leaderboard": [
+    {
+      "model": "xgboost",
+      "cv_roc_auc": 0.872159,
+      "n_trials": 10,
+      "tuning_seconds": 19.37,
+      "best_params": "{'n_estimators': 400, 'learning_rate': 0.0178601378893971, 'max_depth': 2, 'subsample': 0.9795542149013333, 'colsample_bytree': 0.9828160165372797, 'reg_lambda': 1.7123375973163988}"
+    },
+    {
+      "model": "gradient_boosting",
+      "cv_roc_auc": 0.868325,
+      "n_trials": 10,
+      "tuning_seconds": 11.0,
+      "best_params": "{'n_estimators': 250, 'learning_rate': 0.020589728197687916, 'max_depth': 2, 'subsample': 0.6733618039413735}"
+    },
+    {
+      "model": "random_forest",
+      "cv_roc_auc": 0.868145,
+      "n_trials": 10,
+      "tuning_seconds": 19.99,
+      "best_params": "{'n_estimators': 300, 'max_depth': 3, 'min_samples_split': 13, 'min_samples_leaf': 2, 'max_features': None}"
+    },
+    {
+      "model": "catboost",
+      "cv_roc_auc": 0.867964,
+      "n_trials": 10,
+      "tuning_seconds": 10.06,
+      "best_params": "{'iterations': 200, 'learning_rate': 0.013940346079873234, 'depth': 7, 'l2_leaf_reg': 2.7551959649510764}"
+    },
+    {
+      "model": "extra_trees",
+      "cv_roc_auc": 0.867466,
+      "n_trials": 10,
+      "tuning_seconds": 19.95,
+      "best_params": "{'n_estimators': 400, 'max_depth': 4, 'min_samples_split': 7, 'min_samples_leaf': 4}"
+    },
+    {
+      "model": "lightgbm",
+      "cv_roc_auc": 0.862513,
+      "n_trials": 10,
+      "tuning_seconds": 4.33,
+      "best_params": "{'n_estimators': 100, 'learning_rate': 0.027010527749605478, 'num_leaves': 56, 'max_depth': 6, 'subsample': 0.9140703845572055, 'colsample_bytree': 0.5998368910791798, 'reg_lambda': 0.11400863701127326}"
+    },
+    {
+      "model": "svm",
+      "cv_roc_auc": 0.858131,
+      "n_trials": 10,
+      "tuning_seconds": 3.67,
+      "best_params": "{'C': 0.115279871282324, 'kernel': 'rbf', 'gamma': 'scale'}"
+    },
+    {
+      "model": "logistic_regression",
+      "cv_roc_auc": 0.8559,
+      "n_trials": 10,
+      "tuning_seconds": 1.44,
+      "best_params": "{'C': 0.0745934328572655, 'solver': 'lbfgs'}"
+    }
+  ],
+  "test_metrics": {
+    "accuracy": 0.8379888268156425,
+    "precision": 0.8703703703703703,
+    "recall": 0.6811594202898551,
+    "f1": 0.7642276422764228,
+    "roc_auc": 0.8555335968379448,
+    "pr_auc": 0.8054171443252375
+  },
+  "bundle_dir": "models/titanic/171734da589941c1a8a1dbb74d770c14",
+  "mlflow_run_id": "171734da589941c1a8a1dbb74d770c14",
+  "reports_dir": "reports/titanic"
+}

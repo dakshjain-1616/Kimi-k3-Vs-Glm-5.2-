@@ -1,0 +1,132 @@
+{
+  "generated_at_utc": "2026-07-24T12:42:40Z",
+  "inventory": {
+    "fable": {
+      "docs_loc": 431,
+      "path": "fable-5",
+      "python": "/home/azureuser/AutoML_Comparison/fable-5/venv/bin/python",
+      "source_loc": 3037,
+      "test_loc": 479,
+      "titanic_sha256": "d9802846418f3b68f6bf9b6f4a382fac46de97218000877c08852f48f77eb08e"
+    },
+    "glm": {
+      "docs_loc": 797,
+      "path": "glm-5.2",
+      "python": "/home/azureuser/AutoML_Comparison/glm-5.2/venv/bin/python",
+      "source_loc": 5761,
+      "test_loc": 1140,
+      "titanic_sha256": "81787d320d7f7b03df935e91de8bd19e11d45c5bbcab86ef4d4a76dc91b7d4f2"
+    },
+    "kimi": {
+      "docs_loc": 593,
+      "path": "kimi-k3",
+      "python": "/home/azureuser/AutoML_Comparison/kimi-k3/venv/bin/python",
+      "source_loc": 2562,
+      "test_loc": 588,
+      "titanic_sha256": "81787d320d7f7b03df935e91de8bd19e11d45c5bbcab86ef4d4a76dc91b7d4f2"
+    }
+  },
+  "runs": [
+    {
+      "command": [
+        "./venv/bin/python",
+        "-m",
+        "pytest",
+        "tests",
+        "-q"
+      ],
+      "cwd": "/home/azureuser/AutoML_Comparison/kimi-k3",
+      "error": null,
+      "log": "logs/kimi_tests.log",
+      "name": "kimi_tests",
+      "returncode": 0,
+      "seconds": 249.12,
+      "status": "pass"
+    },
+    {
+      "command": [
+        "./venv/bin/python",
+        "-m",
+        "pytest",
+        "tests",
+        "-q"
+      ],
+      "cwd": "/home/azureuser/AutoML_Comparison/glm-5.2",
+      "error": null,
+      "log": "logs/glm_tests.log",
+      "name": "glm_tests",
+      "returncode": 0,
+      "seconds": 47.2,
+      "status": "pass"
+    },
+    {
+      "command": [
+        "./venv/bin/python",
+        "-m",
+        "pytest",
+        "tests",
+        "-q"
+      ],
+      "cwd": "/home/azureuser/AutoML_Comparison/fable-5",
+      "error": null,
+      "log": "logs/fable_tests.log",
+      "name": "fable_tests",
+      "returncode": 0,
+      "seconds": 14.87,
+      "status": "pass"
+    },
+    {
+      "command": [
+        "./venv/bin/python",
+        "-c",
+        "import pandas as pd; from mlforge.data.validator import DataValidator; d=pd.read_csv('datasets/titanic.csv'); print('alive_target_crosstab'); print(pd.crosstab(d.alive,d.survived)); r=DataValidator().validate(d,target='survived'); print(r.to_dict())"
+      ],
+      "cwd": "/home/azureuser/AutoML_Comparison/glm-5.2",
+      "error": null,
+      "log": "logs/glm_leakage_probe.log",
+      "name": "glm_leakage_probe",
+      "returncode": 1,
+      "seconds": 0.98,
+      "status": "fail"
+    },
+    {
+      "command": [
+        "./venv/bin/python",
+        "-c",
+        "import pandas as pd; from mlforge.data.validator import DataValidator; d=pd.read_csv('datasets/titanic.csv'); d['known_proxy']=d['survived']; r=DataValidator().validate(d,target='survived'); print(r.to_dict())"
+      ],
+      "cwd": "/home/azureuser/AutoML_Comparison/fable-5",
+      "error": null,
+      "log": "logs/fable_proxy_validation_probe.log",
+      "name": "fable_proxy_validation_probe",
+      "returncode": 0,
+      "seconds": 2.37,
+      "status": "pass"
+    },
+    {
+      "command": [
+        "./venv/bin/python",
+        "-c",
+        "from fastapi.testclient import TestClient; from automl.api.server import create_app; c=TestClient(create_app(model_path='/nonexistent.joblib')); r=c.get('/health'); print(r.status_code, r.json())"
+      ],
+      "cwd": "/home/azureuser/AutoML_Comparison/kimi-k3",
+      "error": null,
+      "log": "logs/kimi_health_probe.log",
+      "name": "kimi_health_probe",
+      "returncode": 0,
+      "seconds": 1.1,
+      "status": "pass"
+    }
+  ],
+  "static": {
+    "broad_exception_counts": {
+      "fable": 14,
+      "glm": 46,
+      "kimi": 8
+    },
+    "fable_has_target_leakage_detector": false,
+    "fable_unsafe_joblib_load": true,
+    "glm_ngroups_method": true,
+    "kimi_health_status_200_possible": false
+  }
+}

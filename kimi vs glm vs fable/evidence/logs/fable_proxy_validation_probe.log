@@ -1,0 +1,3 @@
+2026-07-24 12:47:54 | WARNING | mlforge.data.validator | validation: Column 'deck' has 77% missing values (>= 60%)
+2026-07-24 12:47:54 | WARNING | mlforge.data.validator | validation: 107 duplicate rows found
+{'n_rows': 891, 'n_columns': 15, 'missing_by_column': {'age': 0.1987, 'embarked': 0.0022, 'deck': 0.7722, 'embark_town': 0.0022}, 'n_duplicate_rows': 107, 'constant_columns': [], 'high_missing_columns': ['deck'], 'target_missing': 0, 'issues': [], 'warnings': ["Column 'deck' has 77% missing values (>= 60%)", '107 duplicate rows found'], 'is_valid': True}

@@ -1,0 +1,34 @@
+{
+  "records": [
+    {
+      "pclass": 1,
+      "sex": "female",
+      "age": 29,
+      "sibsp": 0,
+      "parch": 0,
+      "fare": 100.0,
+      "embarked": "C",
+      "class": "First",
+      "who": "woman",
+      "adult_male": false,
+      "deck": "B",
+      "embark_town": "Cherbourg",
+      "alone": true
+    },
+    {
+      "pclass": 3,
+      "sex": "male",
+      "age": 22,
+      "sibsp": 1,
+      "parch": 0,
+      "fare": 7.25,
+      "embarked": "S",
+      "class": "Third",
+      "who": "man",
+      "adult_male": true,
+      "deck": null,
+      "embark_town": "Southampton",
+      "alone": false
+    }
+  ]
+}
